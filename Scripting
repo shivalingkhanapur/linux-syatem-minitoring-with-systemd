@@ -1,0 +1,45 @@
+#!/bin/bash
+# monitor.sh - System Monitoring Script
+
+LOGFILE="/home/$USER/linux_automation/monitor.log"
+
+echo "===================================" >> $LOGFILE
+echo "System Report - $(date)" >> $LOGFILE
+echo "-----------------------------------" >> $LOGFILE
+
+# CPU usage
+echo "CPU Load:" >> $LOGFILE
+uptime >> $LOGFILE
+
+# Memory usage
+echo "Memory Usage:" >> $LOGFILE
+free -h >> $LOGFILE
+
+# Disk usage
+echo "Disk Usage:" >> $LOGFILE
+df -h >> $LOGFILE
+
+echo "===================================" >> $LOGFILE
+echo "" >> $LOGFILE
+#!/bin/bash
+# backup.sh - Backup important directories
+
+SOURCE="/home/$USER/Documents"
+DEST="/home/$USER/linux_automation/backups"
+FILENAME="backup-$(date +%Y-%m-%d-%H%M).tar.gz"
+
+mkdir -p $DEST
+tar -czf $DEST/$FILENAME $SOURCE
+
+echo "Backup completed: $DEST/$FILENAME"
+
+#!/bin/bash
+# log_cleanup.sh - Clean old log files
+
+LOG_DIR="/var/log"
+DAYS=7
+
+echo "Cleaning logs older than $DAYS days from $LOG_DIR ..."
+find $LOG_DIR -type f -name "*.log" -mtime +$DAYS -exec rm -f {} \;
+
+echo "Log cleanup completed at $(date)"
